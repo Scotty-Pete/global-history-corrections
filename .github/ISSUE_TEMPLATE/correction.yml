@@ -1,0 +1,56 @@
+name: Suggest a correction
+description: Tell us about a border, date, figure, label or source that looks wrong. Nothing changes on the map until a maintainer has opened and checked your source.
+title: "Correction: "
+labels: ["correction", "needs-check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A suggestion needs a source we can open and read. We cannot act on memory, personal knowledge or unsourced claims.
+        For a contested border we do not pick a side: we can add a party's position or a piece of evidence, with its source.
+  - type: input
+    id: view
+    attributes:
+      label: Link to what you were looking at
+      description: Copy the address from your browser's address bar. It records the year, place and border source.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - A border
+        - A date or event in a case study
+        - A statistic
+        - A city's population
+        - A name or label
+        - A source, licence or broken link
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What looks wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (a web address we can open)
+      description: A treaty text, archive item, dataset, or scholarly work. Wikipedia alone is not enough.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where in the source?
+      description: Page, article number or a short quotation, so we can find it.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not included anyone's private information.
+          required: true
